@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter For My Baby 💌</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Trebuchet MS',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:linear-gradient(180deg,#ffd6f5,#f7c8ff,#e8c6ff);
+}
+
+#scene1{
+width:100%;
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+100%{
+transform:translateY(-100px) scale(1.5);
+opacity:1;
+}
+}
+
+.character{
+position:absolute;
+bottom:80px;
+left:-250px;
+animation:walkAcross 10s forwards;
+}
+
+@keyframes walkAcross{
+0%{
+left:-250px;
+}
+100%{
+left:35%;
+}
+}
+
+.body{
+font-size:140px;
+animation:bounce .5s infinite alternate;
+}
+
+@keyframes bounce{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-10px);
+}
+}
+
+.letter{
+position:absolute;
+font-size:60px;
+right:-20px;
+top:80px;
+animation:swing .8s infinite alternate;
+}
+
+@keyframes swing{
+from{
+transform:rotate(-10deg);
+}
+to{
+transform:rotate(10deg);
+}
+}
+
+.bubble{
+position:absolute;
+top:120px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+padding:20px 30px;
+border-radius:30px;
+font-size:24px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+display:none;
+}
+
+#choiceBox{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:40px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 10px 50px rgba(0,0,0,.2);
+}
+
+#choiceBox h2{
+margin-bottom:20px;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:18px;
+margin:10px;
+}
+
+.yes{
+background:#ff75c8;
+color:white;
+}
+
+.no{
+background:#999;
+color:white;
+}
+
+#letterScreen{
+display:none;
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.35);
+justify-content:center;
+align-items:center;
+}
+
+.paper{
+width:80%;
+max-width:900px;
+height:70%;
+background:#fffaf2;
+border-radius:20px;
+padding:40px;
+overflow:auto;
+box-shadow:0 20px 60px rgba(0,0,0,.3);
+animation:openLetter 1s ease;
+}
+
+@keyframes openLetter{
+from{
+transform:scale(.1) rotateY(90deg);
+opacity:0;
+}
+to{
+transform:scale(1) rotateY(0);
+opacity:1;
+}
+}
+
+#typed{
+font-size:24px;
+line-height:1.9;
+color:#333;
+white-space:pre-wrap;
+}
+
+#ending{
+display:none;
+position:absolute;
+inset:0;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:40px;
+color:white;
+background:rgba(0,0,0,.5);
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="scene1">
+
+<div class="bubble" id="bubble">
+Here is a message from my love sick master....
+</div>
+
+<div class="character" id="character">
+
+<div class="body">🖤</div>
+<div class="letter">💌</div>
+
+</div>
+
+<div id="choiceBox">
+<h2>Do you wanna open it?</h2>
+
+<button class="yes" onclick="openLetter()">
+YES 💌
+</button>
+
+<button class="no" onclick="openLetter()">
+NO 🙈
+</button>
+</div>
+
+<div id="letterScreen">
+
+<div class="paper">
+<div id="typed"></div>
+</div>
+
+</div>
+
+<div id="ending">
+<div style="font-size:120px;">🤗</div>
+<div>Sending you a Kuromi hug 🖤</div>
+</div>
+
+</div>
+
+<script>
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>.5?"🖤":"💖";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+heart.style.fontSize=(15+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+}
+
+setTimeout(()=>{
+document.getElementById("bubble").style.display="block";
+},8500);
+
+setTimeout(()=>{
+document.getElementById("choiceBox").style.display="block";
+},12000);
+
+function openLetter(){
+
+document.getElementById("choiceBox").style.display="none";
+
+document.getElementById("letterScreen").style.display="flex";
+
+const message=`my beautiful baby.. kuromi here ..I heard my master made you sad ..he told me he didn't mean to hurt you. He knows he should've been more thoughtful and he's truly sorry for making you sad .the whole time he was out, he never stopped caring about you . He knows saying sorry isn't enough, but he wants you to know that you mean so much to him and he Loves you so much.. so dnt stay sad for too long, okay..your silly boy loves you so much, he's trying to do better everyday.. sending you a kuromi hug muaaaaaaaaaaaaaaaaaaaaaah..`;
+
+let i=0;
+
+const typed=document.getElementById("typed");
+
+const interval=setInterval(()=>{
+
+typed.innerHTML+=message.charAt(i);
+
+i++;
+
+if(i>=message.length){
+
+clearInterval(interval);
+
+setTimeout(()=>{
+
+document.getElementById("ending").style.display="flex";
+
+},5000);
+
+}
+
+},35);
+
+}
+
+</script>
+
+</body>
+</html>
